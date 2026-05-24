@@ -1,3 +1,5 @@
+# https://github.com/elihalperin2003/Soldier_duty_management_project.git
+
 from soldier_manager import *
 from duty_manager import *
 
