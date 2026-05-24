@@ -13,8 +13,7 @@ def add_duty_to_soldier(soldier_id: int, duty_name: str, day: str):
     if not is_valid_day(day):
         raise ValueError("An invalid day was entered")
     duty = {"duty_name": duty_name, "day": day, "status": "pending"}
-    ind = find_index_by_id(soldier_id)
-    data[ind]["duties"].append(duty)  # type: ignore
+    my_soldier["duties"].append(duty)
     return None
 
 
@@ -29,9 +28,7 @@ def update_duty_status(soldier_id: int, duty_name: str, new_status: str):
         raise KeyError("The duty does not exists")
     if not is_valid_status(new_status):
         raise ValueError("Status is invalid")
-    ind = find_index_by_id(soldier_id)
-    ind_duty = find_index_duty_by_name(my_soldier["duties"], duty_name)
-    data[ind]["duties"][ind_duty]["status"] = new_status  # type: ignore
+    my_duty["status"] = new_status  # type: ignore
     return None
 
 
